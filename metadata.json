@@ -1,0 +1,8 @@
+{
+  "name": "Publisinfo",
+  "description": "Dari Anda, Untuk Jangkau Mereka. Layanan publikasi media massa dan siaran pers terpercaya dengan daftar harga transparan, estimasi tayang jelas, portofolio berita, dan program amal rutin.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
