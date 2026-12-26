@@ -1,11 +1,22 @@
 import { useMemo, useState } from 'react';
-import { ArrowRight, ArrowUpRight, ChevronDown, Eye, Repeat, Star } from 'lucide-react';
+import {
+  ArrowRight,
+  ArrowUpRight,
+  ChevronDown,
+  Eye,
+  MessageCircle,
+  Repeat,
+  Search,
+  Star,
+  X,
+} from 'lucide-react';
 import {
   PORTFOLIOS,
   PORTFOLIO_CATEGORIES,
   PageId,
   PortfolioCategory,
   PortfolioItem,
+  buildWhatsAppUrl,
 } from '../data/publisinfoData';
 import { EditorialImage } from './EditorialImage';
 
@@ -18,6 +29,7 @@ const ITEMS_PER_PAGE = 6;
 
 export function PortfolioSection({ onSelectPortfolio, onNavigate }: PortfolioSectionProps) {
   const [activeCategory, setActiveCategory] = useState<'Semua' | PortfolioCategory>('Semua');
+  const [searchQuery, setSearchQuery] = useState('');
   const [visibleCount, setVisibleCount] = useState(ITEMS_PER_PAGE);
 
   const handleCategoryChange = (category: 'Semua' | PortfolioCategory) => {
@@ -25,10 +37,42 @@ export function PortfolioSection({ onSelectPortfolio, onNavigate }: PortfolioSec
     setVisibleCount(ITEMS_PER_PAGE);
   };
 
+  const handleSearchChange = (value: string) => {
+    setSearchQuery(value);
+    setVisibleCount(ITEMS_PER_PAGE);
+  };
+
+  const normalizedQuery = searchQuery.trim().toLowerCase();
+
   const filteredPortfolios = useMemo(() => {
-    if (activeCategory === 'Semua') return PORTFOLIOS;
-    return PORTFOLIOS.filter((item) => item.category === activeCategory);
-  }, [activeCategory]);
+    return PORTFOLIOS.filter((item) => {
+      if (activeCategory !== 'Semua' && item.category !== activeCategory) {
+        return false;
+      }
+      if (!normalizedQuery) return true;
+      const searchableText = [
+        item.mediaName,
+        item.mediaDomain,
+        item.tier,
+        item.category,
+        item.headline,
+        item.articleLead,
+        item.summary,
+      ]
+        .join(' ')
+        .toLowerCase();
+      return searchableText.includes(normalizedQuery);
+    });
+  }, [activeCategory, normalizedQuery]);
+
+  const askMinfoExampleUrl = useMemo(() => {
+    const queryText = searchQuery.trim();
+    const categoryText = activeCategory !== 'Semua' ? ` (kategori ${activeCategory})` : '';
+    const message = queryText
+      ? `Halo Minfo, saya sedang mencari contoh publikasi di media "${queryText}"${categoryText}. Boleh minta contoh beritanya?`
+      : `Halo Minfo, saya ingin meminta contoh publikasi media di Publisinfo${categoryText}.`;
+    return buildWhatsAppUrl(message);
+  }, [searchQuery, activeCategory]);
 
   const visiblePortfolios = useMemo(
     () => filteredPortfolios.slice(0, visibleCount),
@@ -62,14 +106,13 @@ export function PortfolioSection({ onSelectPortfolio, onNavigate }: PortfolioSec
               className="font-display text-3xl sm:text-4xl font-bold tracking-tight text-[#141210] dark:text-[#F5F2EE] mb-3"
               style={{ textWrap: 'balance' }}
             >
-              Contoh Tayangan Berita{' '}
+              Contoh Tayangan dari{' '}
               <span className="bg-gradient-to-r from-[#E33100] to-[#FF6219] dark:from-[#FF6219] dark:to-amber-400 bg-clip-text text-transparent">
-                Sesuai Kategori Kebutuhan.
+                Berbagai Media
               </span>
             </h1>
             <p className="text-sm sm:text-base text-[#57524C] dark:text-[#A8A29E] max-w-2xl leading-relaxed">
-              Pilih kategori untuk melihat hasil publikasi nyata klien Publisinfo. Klik kartu mana
-              saja untuk membuka detail berita, ulasan klien, serta tombol pesan via WhatsApp.
+              Pilih kategori atau cari nama media yang kamu cari disini.
             </p>
           </div>
 
@@ -90,47 +133,75 @@ export function PortfolioSection({ onSelectPortfolio, onNavigate }: PortfolioSec
           </button>
         </div>
 
-        <div
-          role="tablist"
-          aria-label="Filter portofolio berdasarkan kategori"
-          className="flex flex-wrap items-center gap-2"
-        >
-          <button
-            type="button"
-            role="tab"
-            aria-selected={activeCategory === 'Semua'}
-            onClick={() => handleCategoryChange('Semua')}
-            className={`px-3.5 py-2 text-xs font-bold rounded-xl transition-all whitespace-nowrap ${
-              activeCategory === 'Semua'
-                ? 'bg-gradient-to-r from-[#E33100]/95 to-[#FF6219]/95 text-white border border-white/25 shadow-sm'
-                : 'liquid-glass-pill text-[#57524C] dark:text-[#A8A29E] hover:border-[#E33100] dark:hover:border-[#FF7A2F]'
-            }`}
-          >
-            Semua
-          </button>
-          {PORTFOLIO_CATEGORIES.map((category) => {
-            const isActive = activeCategory === category;
-            return (
+        <div className="flex flex-col lg:flex-row lg:items-center gap-3">
+          <div className="relative flex-1 lg:max-w-md">
+            <Search
+              className="h-4 w-4 text-[#78716C] dark:text-[#A8A29E] absolute left-3.5 top-1/2 -translate-y-1/2 z-10 pointer-events-none"
+              aria-hidden="true"
+            />
+            <input
+              type="text"
+              value={searchQuery}
+              onChange={(e) => handleSearchChange(e.target.value)}
+              placeholder="Cari media pilihan kamu"
+              aria-label="Cari media pilihan kamu"
+              className="w-full pl-10 pr-9 py-2.5 text-xs sm:text-sm liquid-glass-pill rounded-xl text-[#141210] dark:text-[#F5F2EE] placeholder:text-[#78716C] dark:placeholder:text-[#A8A29E] focus:outline-none focus:border-[#E33100] dark:focus:border-[#FF7A2F] transition-colors"
+            />
+            {searchQuery && (
               <button
-                key={category}
                 type="button"
-                role="tab"
-                aria-selected={isActive}
-                onClick={() => handleCategoryChange(category)}
-                className={`px-3.5 py-2 text-xs font-bold rounded-xl transition-all whitespace-nowrap ${
-                  isActive
-                    ? 'bg-gradient-to-r from-[#E33100]/95 to-[#FF6219]/95 text-white border border-white/25 shadow-sm'
-                    : 'liquid-glass-pill text-[#57524C] dark:text-[#A8A29E] hover:border-[#E33100] dark:hover:border-[#FF7A2F]'
-                }`}
+                onClick={() => handleSearchChange('')}
+                aria-label="Hapus pencarian"
+                className="absolute right-2.5 top-1/2 -translate-y-1/2 p-1 rounded-lg text-[#78716C] dark:text-[#A8A29E] hover:text-[#E33100] dark:hover:text-[#FF7A2F] transition-colors"
               >
-                {category}
+                <X className="h-3.5 w-3.5" aria-hidden="true" />
               </button>
-            );
-          })}
+            )}
+          </div>
+
+          <div
+            role="tablist"
+            aria-label="Filter portofolio berdasarkan kategori"
+            className="flex flex-wrap items-center gap-2"
+          >
+            <button
+              type="button"
+              role="tab"
+              aria-selected={activeCategory === 'Semua'}
+              onClick={() => handleCategoryChange('Semua')}
+              className={`px-3.5 py-2 text-xs font-bold rounded-xl transition-all whitespace-nowrap ${
+                activeCategory === 'Semua'
+                  ? 'bg-gradient-to-r from-[#E33100]/95 to-[#FF6219]/95 text-white border border-white/25 shadow-sm'
+                  : 'liquid-glass-pill text-[#57524C] dark:text-[#A8A29E] hover:border-[#E33100] dark:hover:border-[#FF7A2F]'
+              }`}
+            >
+              Semua
+            </button>
+            {PORTFOLIO_CATEGORIES.map((category) => {
+              const isActive = activeCategory === category;
+              return (
+                <button
+                  key={category}
+                  type="button"
+                  role="tab"
+                  aria-selected={isActive}
+                  onClick={() => handleCategoryChange(category)}
+                  className={`px-3.5 py-2 text-xs font-bold rounded-xl transition-all whitespace-nowrap ${
+                    isActive
+                      ? 'bg-gradient-to-r from-[#E33100]/95 to-[#FF6219]/95 text-white border border-white/25 shadow-sm'
+                      : 'liquid-glass-pill text-[#57524C] dark:text-[#A8A29E] hover:border-[#E33100] dark:hover:border-[#FF7A2F]'
+                  }`}
+                >
+                  {category}
+                </button>
+              );
+            })}
+          </div>
         </div>
       </header>
 
-      <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-5">
+      {filteredPortfolios.length > 0 ? (
+        <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-5">
         {visiblePortfolios.map((item) => (
           <article
             key={item.id}
@@ -151,30 +222,38 @@ export function PortfolioSection({ onSelectPortfolio, onNavigate }: PortfolioSec
                 </span>
               </div>
 
-              <div className="p-5">
-                <div className="flex flex-wrap items-center gap-x-2 gap-y-1 text-xs text-[#57524C] dark:text-[#A8A29E] mb-2">
-                  <span className="font-bold text-[#E33100] dark:text-[#FF7A2F]">
-                    {item.mediaName}
-                  </span>
-                  <span aria-hidden="true">·</span>
-                  <span>Media {item.tier}</span>
-                  <span aria-hidden="true">·</span>
-                  <span>{item.publishedDate}</span>
+              <div className="p-5 space-y-3">
+                <div className="space-y-1.5">
+                  <div className="flex items-start justify-between gap-2.5">
+                    <h2 className="font-display text-lg sm:text-xl font-extrabold tracking-tight text-[#E33100] dark:text-[#FF7A2F] group-hover:text-[#CC2C00] dark:group-hover:text-amber-400 transition-colors leading-tight">
+                      {item.mediaName}
+                    </h2>
+                    <span
+                      className={`shrink-0 px-2 py-0.5 rounded-md text-[10px] font-bold tracking-wide border ${
+                        item.tier === 'Platinum'
+                          ? 'bg-orange-500/12 text-[#E33100] dark:text-[#FF8A4C] border-orange-500/30'
+                          : item.tier === 'Premium'
+                          ? 'bg-amber-500/12 text-amber-700 dark:text-amber-300 border-amber-500/30'
+                          : 'bg-slate-500/12 text-slate-700 dark:text-slate-300 border-slate-500/30'
+                      }`}
+                    >
+                      {item.tier}
+                    </span>
+                  </div>
+                  <div className="flex flex-wrap items-center gap-x-2 gap-y-0.5 text-[11px] font-medium text-[#78716C] dark:text-[#A8A29E]">
+                    <span>{item.mediaDomain}</span>
+                    <span aria-hidden="true">·</span>
+                    <span>{item.publishedDate}</span>
+                  </div>
                 </div>
 
-                <h2 className="font-display text-base sm:text-lg font-bold text-[#141210] dark:text-[#F5F2EE] group-hover:text-[#E33100] dark:group-hover:text-[#FF7A2F] transition-colors leading-snug mb-2 line-clamp-3">
-                  {item.headline}
-                </h2>
-
-                <p className="text-xs sm:text-sm text-[#57524C] dark:text-[#A8A29E] leading-relaxed line-clamp-2 mb-3">
-                  {item.articleLead}
-                </p>
-
-                <div className="text-xs text-[#141210] dark:text-[#F5F2EE] font-medium">
-                  Tayang:{' '}
-                  <span className="text-[#E33100] dark:text-[#FF7A2F] font-semibold">
-                    {item.turnaroundActual}
-                  </span>
+                <div className="pt-2.5 border-t border-stone-200/80 dark:border-white/10 space-y-1.5">
+                  <h3 className="font-display text-sm sm:text-[15px] font-semibold text-[#141210] dark:text-[#F5F2EE] leading-snug line-clamp-2">
+                    {item.headline}
+                  </h3>
+                  <p className="text-xs text-[#57524C] dark:text-[#A8A29E] leading-relaxed line-clamp-2">
+                    {item.articleLead}
+                  </p>
                 </div>
               </div>
             </div>
@@ -207,7 +286,49 @@ export function PortfolioSection({ onSelectPortfolio, onNavigate }: PortfolioSec
             </div>
           </article>
         ))}
-      </div>
+        </div>
+      ) : (
+        <div className="liquid-glass-surface rounded-2xl p-8 sm:p-10 text-center space-y-4">
+          <div className="mx-auto w-12 h-12 rounded-2xl bg-gradient-to-br from-[#E33100]/15 to-amber-400/20 border border-[#E33100]/25 flex items-center justify-center">
+            <Search className="h-5 w-5 text-[#E33100] dark:text-[#FF7A2F]" aria-hidden="true" />
+          </div>
+          <div className="space-y-1.5 max-w-md mx-auto">
+            <h2 className="font-display text-lg sm:text-xl font-bold text-[#141210] dark:text-[#F5F2EE]">
+              Contoh media belum ditemukan
+            </h2>
+            <p className="text-xs sm:text-sm text-[#57524C] dark:text-[#A8A29E] leading-relaxed">
+              Belum ada contoh yang cocok untuk{' '}
+              <span className="font-bold text-[#141210] dark:text-[#F5F2EE]">
+                “{searchQuery.trim()}”
+              </span>
+              {activeCategory !== 'Semua' ? ` di kategori ${activeCategory}` : ''}. Tenang, tim kami
+              punya banyak arsip contoh lainnya yang bisa langsung dikirimkan.
+            </p>
+          </div>
+          <div className="flex flex-col sm:flex-row items-center justify-center gap-2.5 pt-1">
+            <a
+              href={askMinfoExampleUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center justify-center gap-2 px-5 py-3 text-xs sm:text-sm font-bold text-white bg-gradient-to-r from-[#E33100] to-[#FF6219] hover:from-[#CC2C00] hover:to-[#E33100] rounded-xl shadow-md shadow-orange-500/25 transition-all duration-200 hover:-translate-y-0.5 whitespace-nowrap"
+            >
+              <MessageCircle className="h-4 w-4 shrink-0" aria-hidden="true" />
+              <span>Tanya ke Minfo untuk contohnya</span>
+            </a>
+            <button
+              type="button"
+              onClick={() => {
+                setSearchQuery('');
+                setActiveCategory('Semua');
+                setVisibleCount(ITEMS_PER_PAGE);
+              }}
+              className="inline-flex items-center justify-center gap-1.5 px-4 py-3 text-xs sm:text-sm font-bold text-[#57524C] dark:text-[#D6D0C9] liquid-glass-pill hover:border-[#E33100]/50 dark:hover:border-[#FF7A2F]/50 rounded-xl transition-colors whitespace-nowrap"
+            >
+              <span>Reset Pencarian</span>
+            </button>
+          </div>
+        </div>
+      )}
 
       {hasMore && (
         <div className="pt-2 flex justify-center">
@@ -225,11 +346,13 @@ export function PortfolioSection({ onSelectPortfolio, onNavigate }: PortfolioSec
         </div>
       )}
 
-      <div className="pt-2 text-center">
-        <p className="font-display text-lg sm:text-xl font-bold bg-gradient-to-r from-[#E33100] to-[#FF6219] dark:from-[#FF7A2F] dark:to-amber-400 bg-clip-text text-transparent">
-          Dan masih banyak lagi ++
-        </p>
-      </div>
+      {filteredPortfolios.length > 0 && (
+        <div className="pt-2 text-center">
+          <p className="font-display text-lg sm:text-xl font-bold bg-gradient-to-r from-[#E33100] to-[#FF6219] dark:from-[#FF7A2F] dark:to-amber-400 bg-clip-text text-transparent">
+            Dan masih banyak lagi ++
+          </p>
+        </div>
+      )}
 
       <section className="pt-6 border-t border-stone-200 dark:border-white/10 space-y-5">
         <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-3">

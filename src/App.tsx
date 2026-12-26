@@ -51,9 +51,9 @@ function getInitialPage(): PageId {
 
 function getInitialTheme(): boolean {
   try {
-    return localStorage.getItem(THEME_STORAGE_KEY) === 'dark';
+    return localStorage.getItem(THEME_STORAGE_KEY) !== 'light';
   } catch {
-    return false;
+    return true;
   }
 }
 

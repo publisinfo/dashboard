@@ -1,5 +1,5 @@
 import { useEffect } from 'react';
-import { ArrowUpRight, Clock, MessageCircle, Repeat, Star, X } from 'lucide-react';
+import { ArrowUpRight, MessageCircle, Repeat, Star, X } from 'lucide-react';
 import { PortfolioItem, buildWhatsAppUrl } from '../data/publisinfoData';
 import { EditorialImage } from './EditorialImage';
 
@@ -79,31 +79,12 @@ export function PortfolioDetailModal({ portfolio, onClose }: PortfolioDetailModa
             />
           )}
 
-          <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 py-4 border-y border-stone-200 dark:border-white/10">
-            <div>
-              <div className="text-[11px] text-[#57524C] dark:text-[#A8A29E] mb-0.5">
-                Portal Media
-              </div>
-              <div className="text-sm font-bold text-[#141210] dark:text-[#F5F2EE]">
-                {portfolio.mediaDomain}
-              </div>
+          <div className="py-4 border-y border-stone-200 dark:border-white/10">
+            <div className="text-[11px] text-[#57524C] dark:text-[#A8A29E] mb-0.5">
+              Portal Media
             </div>
-            <div>
-              <div className="text-[11px] text-[#57524C] dark:text-[#A8A29E] mb-0.5">
-                Waktu Tayang Aktual
-              </div>
-              <div className="inline-flex items-center gap-1.5 text-sm font-bold text-[#E33100] dark:text-[#FF7A2F] tabular-nums">
-                <Clock className="h-3.5 w-3.5" aria-hidden="true" />
-                <span>{portfolio.turnaroundActual}</span>
-              </div>
-            </div>
-            <div>
-              <div className="text-[11px] text-[#57524C] dark:text-[#A8A29E] mb-0.5">
-                Jangkauan Pembaca
-              </div>
-              <div className="text-sm font-bold text-[#141210] dark:text-[#F5F2EE]">
-                {portfolio.reachMetric}
-              </div>
+            <div className="text-sm font-bold text-[#141210] dark:text-[#F5F2EE]">
+              {portfolio.mediaDomain}
             </div>
           </div>
 

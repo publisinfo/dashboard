@@ -1,8 +1,15 @@
 <!doctype html>
-<html lang="id" class="scroll-smooth">
+<html lang="id" class="dark scroll-smooth">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <script>
+      try {
+        if (localStorage.getItem('publisinfo_theme_v1') === 'light') {
+          document.documentElement.classList.remove('dark');
+        }
+      } catch (e) {}
+    </script>
     <title>Publisinfo — Dari Anda, Untuk Jangkau Mereka.</title>
     <meta
       name="description"
