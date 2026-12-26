@@ -1,3 +1,4 @@
+import { useEffect, useState } from 'react';
 import {
   Menu,
   MessageCircle,
@@ -11,6 +12,7 @@ import {
 import { PageId, buildWhatsAppUrl } from '../data/publisinfoData';
 
 interface AppHeaderProps {
+  activePage: PageId;
   totalCartItems: number;
   desktopSidebarOpen: boolean;
   mobileSidebarOpen: boolean;
@@ -23,6 +25,7 @@ interface AppHeaderProps {
 }
 
 export function AppHeader({
+  activePage,
   totalCartItems,
   desktopSidebarOpen,
   mobileSidebarOpen,
@@ -33,6 +36,19 @@ export function AppHeader({
   onToggleMobileSidebar,
   onNavigate,
 }: AppHeaderProps) {
+  const [isScrolled, setIsScrolled] = useState(false);
+
+  useEffect(() => {
+    const handleScroll = () => {
+      setIsScrolled(window.scrollY > 64);
+    };
+    handleScroll();
+    window.addEventListener('scroll', handleScroll, { passive: true });
+    return () => window.removeEventListener('scroll', handleScroll);
+  }, [activePage]);
+
+  const showBrandText = activePage !== 'beranda' || isScrolled;
+
   const consultWaUrl = buildWhatsAppUrl(
     'Halo Minfo, saya ingin konsultasi pilihan media di Publisinfo.'
   );
@@ -74,7 +90,13 @@ export function AppHeader({
             type="button"
             onClick={() => onNavigate('beranda')}
             aria-label="Kembali ke beranda Publisinfo"
-            className="flex items-center shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#E33100] rounded-md py-1"
+            aria-hidden={!showBrandText}
+            tabIndex={showBrandText ? 0 : -1}
+            className={`flex items-center shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#E33100] rounded-md py-1 transition-all duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] ${
+              showBrandText
+                ? 'opacity-100 translate-y-0'
+                : 'opacity-0 -translate-y-1 pointer-events-none select-none'
+            }`}
           >
             <span className="font-['Plus_Jakarta_Sans',sans-serif] text-2xl sm:text-3xl font-bold tracking-tight bg-gradient-to-r from-[#E33100] to-[#FF6B1A] dark:from-[#FF6219] dark:to-[#FFA05C] bg-clip-text text-transparent whitespace-nowrap">
               Publisinfo

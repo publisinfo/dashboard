@@ -213,6 +213,7 @@ export default function App() {
       </div>
 
       <AppHeader
+        activePage={activePage}
         totalCartItems={totalCount}
         desktopSidebarOpen={desktopSidebarOpen}
         mobileSidebarOpen={mobileSidebarOpen}

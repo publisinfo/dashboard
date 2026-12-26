@@ -1,3 +1,4 @@
+import { useEffect, useState } from 'react';
 import {
   ArrowRight,
   Award,
@@ -52,7 +53,24 @@ const MARQUEE_MEDIA_PARTNERS = [
   'Newsfeed.id',
 ];
 
+const HERO_SWIPE_PHRASES = ['Pasti Aman.', 'Pasti Cepat.', 'No Debat.'] as const;
+
 export function HomeLandingView({ onNavigate }: HomeLandingViewProps) {
+  const [swipeState, setSwipeState] = useState<{ current: number; prev: number | null }>({
+    current: 0,
+    prev: null,
+  });
+
+  useEffect(() => {
+    const interval = window.setInterval(() => {
+      setSwipeState((s) => ({
+        current: (s.current + 1) % HERO_SWIPE_PHRASES.length,
+        prev: s.current,
+      }));
+    }, 1200);
+    return () => window.clearInterval(interval);
+  }, []);
+
   const consultWaUrl = buildWhatsAppUrl(
     'Halo Minfo, saya ingin konsultasi pilihan media yang tepat di Publisinfo.'
   );
@@ -128,26 +146,55 @@ export function HomeLandingView({ onNavigate }: HomeLandingViewProps) {
         />
 
         <div className="relative z-10 max-w-4xl space-y-6">
-          <div className="flex flex-wrap items-center gap-3 text-xs sm:text-sm font-semibold text-[#E33100] dark:text-[#FF7A2F] tracking-wide">
-            <span>Publisinfo</span>
-            <span aria-hidden="true" className="text-stone-300 dark:text-white/20">
-              /
-            </span>
-            <span className="text-[#57524C] dark:text-[#A8A29E]">
-              Dari Anda, Untuk Jangkau Mereka.
-            </span>
-          </div>
+          <div className="space-y-4">
+            <div className="space-y-1.5">
+              <h1
+                className="font-sans font-extrabold tracking-tight leading-[0.98] bg-gradient-to-r from-[#E33100] via-[#FF6219] to-amber-500 dark:from-[#FF6219] dark:via-[#FF8C42] dark:to-amber-400 bg-clip-text text-transparent"
+                style={{ fontSize: 'clamp(2.65rem, 5.4vw, 4.5rem)' }}
+              >
+                Publisinfo
+              </h1>
+              <p className="text-xs sm:text-sm font-semibold text-[#57524C] dark:text-[#A8A29E] tracking-wide">
+                Dari Anda, Untuk Jangkau Mereka.
+              </p>
+            </div>
 
-          <h1
-            className="font-display font-bold tracking-tight text-[#141210] dark:text-[#F5F2EE] leading-[1.04]"
-            style={{ fontSize: 'clamp(2.25rem, 4.4vw, 3.85rem)', textWrap: 'balance' }}
-          >
-            Publikasi di{' '}
-            <span className="bg-gradient-to-r from-[#E33100] via-[#FF6219] to-amber-500 dark:from-[#FF6219] dark:via-[#FF8C42] dark:to-amber-400 bg-clip-text text-transparent">
-              200+ Media Massa
-            </span>{' '}
-            Nasional &amp; Lokal Lebih Cepat dan Bergaransi.
-          </h1>
+            <p
+              className="font-sans font-normal tracking-tight text-[#141210] dark:text-[#F5F2EE] leading-[1.28]"
+              style={{ fontSize: 'clamp(1.35rem, 2.7vw, 2.25rem)', textWrap: 'balance' }}
+            >
+              Publikasi di{' '}
+              <span className="text-[#E33100] dark:text-[#FF7A2F]">
+                200+ Media Nasional &amp; Lokal,
+              </span>{' '}
+              <span
+                className="relative inline-grid align-bottom overflow-hidden py-0.5 pr-1 -my-0.5"
+                aria-live="polite"
+              >
+                <span
+                  className="col-start-1 row-start-1 invisible whitespace-nowrap font-bold"
+                  aria-hidden="true"
+                >
+                  Pasti Cepat.
+                </span>
+                {swipeState.prev !== null && (
+                  <span
+                    key={`exit-${swipeState.prev}-${swipeState.current}`}
+                    aria-hidden="true"
+                    className="col-start-1 row-start-1 whitespace-nowrap font-bold bg-gradient-to-r from-[#E33100] via-[#FF6219] to-amber-500 dark:from-[#FF7A2F] dark:to-amber-300 bg-clip-text text-transparent animate-phrase-swipe-out pointer-events-none"
+                  >
+                    {HERO_SWIPE_PHRASES[swipeState.prev]}
+                  </span>
+                )}
+                <span
+                  key={`enter-${swipeState.current}`}
+                  className="col-start-1 row-start-1 whitespace-nowrap font-bold bg-gradient-to-r from-[#E33100] via-[#FF6219] to-amber-500 dark:from-[#FF7A2F] dark:to-amber-300 bg-clip-text text-transparent animate-phrase-swipe-in"
+                >
+                  {HERO_SWIPE_PHRASES[swipeState.current]}
+                </span>
+              </span>
+            </p>
+          </div>
 
           <div className="flex flex-col sm:flex-row sm:flex-wrap sm:items-center gap-3 sm:gap-0 pt-1 text-sm sm:text-[15px]">
             <div className="inline-flex items-center gap-2 sm:pr-5">
