@@ -48,15 +48,21 @@ export function MediaCatalogView({
   const [pendingExpressAddons, setPendingExpressAddons] = useState<Record<string, boolean>>({});
 
   const filteredItems = useMemo(() => {
-    return items.filter((item) => {
-      const matchesSearch = item.name.toLowerCase().includes(searchQuery.trim().toLowerCase());
-      if (!matchesSearch) return false;
-      if (filterMode === 'bestseller') return Boolean(item.isBestSeller);
-      if (filterMode === 'express') return Boolean(item.expressUnder60Min);
-      if (filterMode === 'komersial') return Boolean(item.isNA);
-      if (filterMode === 'umum') return !item.isNA;
-      return true;
-    });
+    return items
+      .filter((item) => {
+        const matchesSearch = item.name.toLowerCase().includes(searchQuery.trim().toLowerCase());
+        if (!matchesSearch) return false;
+        if (filterMode === 'bestseller') return Boolean(item.isBestSeller);
+        if (filterMode === 'express') return Boolean(item.expressUnder60Min);
+        if (filterMode === 'komersial') return Boolean(item.isNA);
+        if (filterMode === 'umum') return !item.isNA;
+        return true;
+      })
+      .sort((a, b) => {
+        const bestSellerDiff = Number(Boolean(b.isBestSeller)) - Number(Boolean(a.isBestSeller));
+        if (bestSellerDiff !== 0) return bestSellerDiff;
+        return a.name.localeCompare(b.name, 'id', { sensitivity: 'base' });
+      });
   }, [items, searchQuery, filterMode]);
 
   const bestSellerCount = items.filter((i) => i.isBestSeller).length;
