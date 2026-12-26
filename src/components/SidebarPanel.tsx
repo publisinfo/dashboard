@@ -101,7 +101,7 @@ export function SidebarPanel({
     }`;
 
   const sidebarContent = (
-    <div className="flex flex-col h-full justify-between p-4 liquid-glass-panel">
+    <div className="flex flex-col min-h-full justify-between p-4">
       <div>
         <div className="flex items-center justify-between gap-3 pb-4 mb-4 border-b border-stone-300/45 dark:border-white/10">
           <div className="flex items-center gap-2.5 min-w-0">
@@ -354,7 +354,9 @@ export function SidebarPanel({
             : 'w-0 border-r-0 opacity-0 pointer-events-none'
         }`}
       >
-        <div className="w-72 h-full overflow-y-auto">{sidebarContent}</div>
+        <div className="w-72 h-full overflow-y-auto overscroll-contain liquid-glass-panel">
+          {sidebarContent}
+        </div>
       </aside>
 
       {mobileOpen && (
@@ -368,7 +370,7 @@ export function SidebarPanel({
             className="fixed top-16 sm:top-[72px] inset-x-0 bottom-0 bg-black/45 backdrop-blur-sm transition-opacity"
             onClick={onCloseMobile}
           />
-          <div className="relative w-80 max-w-[85vw] h-full overflow-y-auto shadow-2xl">
+          <div className="relative w-80 max-w-[85vw] h-full overflow-y-auto overscroll-contain liquid-glass-panel shadow-2xl">
             {sidebarContent}
           </div>
         </div>
