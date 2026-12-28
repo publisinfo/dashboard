@@ -17,6 +17,7 @@ import {
   X,
 } from 'lucide-react';
 import { CHARITY_EDITIONS, CharityDocItem } from '../data/publisinfoData';
+import { PageHeroHeader } from './PageHeroHeader';
 import { EditorialImage } from './EditorialImage';
 
 const ROTATING_HEADLINES = [
@@ -163,76 +164,91 @@ export function CharitySection() {
 
   return (
     <div className="space-y-10">
-      <header
-        className="space-y-5"
+      <div
         onMouseEnter={() => setIsHeadlinePaused(true)}
         onMouseLeave={() => setIsHeadlinePaused(false)}
       >
-        <div className="inline-flex flex-wrap items-center gap-2 text-xs font-bold text-[#E33100] dark:text-[#FF7A2F]">
-          <HeartHandshake className="h-4 w-4 shrink-0" aria-hidden="true" />
-          <span>Program Amal Rutin · Publisinfo Berbagi</span>
-          <span aria-hidden="true" className="text-stone-300 dark:text-white/25">
-            ·
-          </span>
-          <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-orange-100/90 dark:bg-orange-500/20 text-[#E33100] dark:text-[#FF8C42]">
-            <Calendar className="h-3 w-3 shrink-0" aria-hidden="true" />
-            <span>Berdiri Sejak Maret 2026</span>
-          </span>
-        </div>
-
-        <div className="space-y-3">
-          <div className="min-h-[5.5rem] sm:min-h-[6.2rem] lg:min-h-[6.8rem] flex items-start">
-            <h1
-              key={headlineIndex}
-              className="animate-headline-swap font-display text-3xl sm:text-4xl lg:text-[2.6rem] font-bold tracking-tight text-[#141210] dark:text-[#F5F2EE] leading-[1.12]"
-              style={{ textWrap: 'balance' }}
-            >
-              {activeHeadline.lead}{' '}
-              <span className="bg-gradient-to-r from-[#E33100] via-[#FF6219] to-amber-500 dark:from-[#FF6219] dark:via-[#FF8C42] dark:to-amber-400 bg-clip-text text-transparent">
-                {activeHeadline.accent}
+        <PageHeroHeader
+          kicker={
+            <span className="inline-flex flex-wrap items-center gap-2">
+              <HeartHandshake className="h-4 w-4 shrink-0" aria-hidden="true" />
+              <span>Program Amal Rutin · Publisinfo Berbagi</span>
+              <span aria-hidden="true" className="text-[#0A4DA2]/45 dark:text-white/70">·</span>
+              <span className="inline-flex items-center gap-1 text-[#08203E] dark:text-white">
+                <Calendar className="h-3 w-3 shrink-0" aria-hidden="true" />
+                <span>Berdiri Sejak Maret 2026</span>
               </span>
-            </h1>
-          </div>
-
-          <div
-            className="flex items-center gap-2"
-            role="tablist"
-            aria-label="Pilih headline inspirasi Publisinfo Berbagi"
-          >
-            {ROTATING_HEADLINES.map((item, idx) => {
-              const isActive = idx === headlineIndex;
-              return (
-                <button
-                  key={item.lead}
-                  type="button"
-                  role="tab"
-                  aria-selected={isActive}
-                  aria-label={`Tampilkan headline ${idx + 1}`}
-                  onClick={() => setHeadlineIndex(idx)}
-                  className={`h-1.5 rounded-full transition-all duration-300 ${
-                    isActive
-                      ? 'w-9 bg-gradient-to-r from-[#E33100] to-[#FF6219]'
-                      : 'w-2.5 bg-stone-300/80 dark:bg-white/20 hover:bg-orange-400/70'
-                  }`}
-                />
-              );
-            })}
-            <span className="ml-2 text-[11px] font-medium text-[#78716C] dark:text-[#A8A29E]">
-              {isHeadlinePaused ? 'Dijeda' : 'Berganti tiap 4 detik'}
             </span>
-          </div>
-        </div>
+          }
+          title={
+            <div className="min-h-[4.8rem] sm:min-h-[5.4rem] lg:min-h-[6rem] flex items-start">
+              <h1
+                key={headlineIndex}
+                className="animate-headline-swap font-sans text-2xl sm:text-3xl lg:text-[2.45rem] font-extrabold tracking-tight leading-[1.12]"
+                style={{ textWrap: 'balance' }}
+              >
+                {activeHeadline.lead}{' '}
+                <span className="text-[#B82800] dark:text-[#FFAD66]">
+                  {activeHeadline.accent}
+                </span>
+              </h1>
+            </div>
+          }
+          description={
+            <>
+              Sejak Publisinfo berdiri pada <strong className="text-[#08203E] dark:text-white">Maret 2026</strong>,
+              setiap berita yang Anda percayakan tidak hanya berhenti di layar pembaca — ia ikut
+              menghadirkan sepiring makanan hangat dan paket sembako bagi saudara kita yang
+              membutuhkan. Semakin banyak{' '}
+              <strong className="text-[#B82800] dark:text-[#FFAD66]">“Teman Minfo”</strong> yang
+              memesan di Publisinfo, semakin besar pula nominal kebaikan yang terus terkumpul dan
+              kami salurkan setiap bulan.
+            </>
+          }
+          bottomSlot={
+            <div
+              className="flex items-center gap-2"
+              role="tablist"
+              aria-label="Pilih headline inspirasi Publisinfo Berbagi"
+            >
+              {ROTATING_HEADLINES.map((item, idx) => {
+                const isActive = idx === headlineIndex;
+                return (
+                  <button
+                    key={item.lead}
+                    type="button"
+                    role="tab"
+                    aria-selected={isActive}
+                    aria-label={`Tampilkan headline ${idx + 1}`}
+                    onClick={() => setHeadlineIndex(idx)}
+                    className={`h-1.5 rounded-full transition-all duration-300 ${
+                      isActive
+                        ? 'w-9 bg-[#0B4DA2] dark:bg-white shadow-sm'
+                        : 'w-2.5 bg-[#0B4DA2]/30 hover:bg-[#0B4DA2]/60 dark:bg-white/55 dark:hover:bg-white/85'
+                    }`}
+                  />
+                );
+              })}
+              <span className="ml-2 text-[11px] font-semibold text-[#0D325E] dark:text-white/95 dark:drop-shadow-[0_1px_3px_rgba(7,22,46,0.45)]">
+                {isHeadlinePaused ? 'Dijeda' : 'Berganti tiap 4 detik'}
+              </span>
+            </div>
+          }
+        />
+      </div>
 
-        <p className="text-sm sm:text-base text-[#57524C] dark:text-[#A8A29E] max-w-3xl leading-relaxed">
-          Sejak Publisinfo berdiri pada{' '}
-          <strong className="text-[#141210] dark:text-[#F5F2EE]">Maret 2026</strong>, setiap berita
-          yang Anda percayakan tidak hanya berhenti di layar pembaca — ia ikut menghadirkan sepiring
-          makanan hangat dan paket sembako bagi saudara kita yang membutuhkan. Semakin banyak{' '}
-          <strong className="text-[#E33100] dark:text-[#FF7A2F]">“Teman Minfo”</strong> yang
-          memesan di Publisinfo, semakin besar pula nominal kebaikan yang terus terkumpul dan kami
-          salurkan setiap bulan.
+      <div
+        role="note"
+        className="flex items-start sm:items-center gap-3 rounded-2xl bg-amber-50/95 dark:bg-amber-950/55 border border-amber-300/90 dark:border-amber-500/40 px-4 sm:px-5 py-3.5 text-amber-950 dark:text-amber-100 shadow-sm"
+      >
+        <Clock
+          className="h-5 w-5 shrink-0 text-amber-700 dark:text-amber-300 mt-0.5 sm:mt-0"
+          aria-hidden="true"
+        />
+        <p className="text-xs sm:text-sm font-semibold leading-relaxed">
+          Halaman ini masih dalam tahap pengembangan. Dokumentasi akan segera ditampilkan.
         </p>
-      </header>
+      </div>
 
       <section
         aria-label="Total dana kebaikan terkumpul sejak Maret 2026"

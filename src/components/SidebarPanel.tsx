@@ -224,7 +224,7 @@ export function SidebarPanel({
                       </span>
                       <span
                         className={`text-[11px] tabular-nums shrink-0 ${
-                          isActive ? 'text-white/90' : 'text-[#78716C] dark:text-[#A8A29E]'
+                          isActive ? 'text-white/95' : 'text-[#57524C] dark:text-[#B8B0A8]'
                         }`}
                       >
                         {sub.count}
@@ -337,7 +337,7 @@ export function SidebarPanel({
           <MessageCircle className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
           <span>Konsultasi Sekarang</span>
         </a>
-        <div className="text-[10px] text-[#78716C] dark:text-[#A8A29E] text-center tabular-nums">
+        <div className="text-[10px] font-medium text-[#57524C] dark:text-[#B8B0A8] text-center tabular-nums">
           WA Resmi: {WHATSAPP_DISPLAY}
         </div>
       </div>

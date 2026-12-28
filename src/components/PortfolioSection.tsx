@@ -19,6 +19,8 @@ import {
   buildWhatsAppUrl,
 } from '../data/publisinfoData';
 import { EditorialImage } from './EditorialImage';
+import { PageHeroHeader } from './PageHeroHeader';
+import { RevealOnScroll } from './RevealOnScroll';
 
 interface PortfolioSectionProps {
   onSelectPortfolio: (item: PortfolioItem) => void;
@@ -95,31 +97,26 @@ export function PortfolioSection({ onSelectPortfolio, onNavigate }: PortfolioSec
   }, []);
 
   return (
-    <div className="space-y-10">
-      <header className="pb-6 border-b border-stone-200 dark:border-white/10 space-y-5">
-        <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-4">
-          <div>
-            <div className="text-xs font-bold text-[#E33100] dark:text-[#FF7A2F] mb-2">
-              Portofolio Media &amp; Testimoni Publisinfo
-            </div>
-            <h1
-              className="font-display text-3xl sm:text-4xl font-bold tracking-tight text-[#141210] dark:text-[#F5F2EE] mb-3"
-              style={{ textWrap: 'balance' }}
-            >
-              Contoh Tayangan dari{' '}
-              <span className="bg-gradient-to-r from-[#E33100] to-[#FF6219] dark:from-[#FF6219] dark:to-amber-400 bg-clip-text text-transparent">
-                Berbagai Media
-              </span>
-            </h1>
-            <p className="text-sm sm:text-base text-[#57524C] dark:text-[#A8A29E] max-w-2xl leading-relaxed">
-              Pilih kategori atau cari nama media yang kamu cari disini.
-            </p>
-          </div>
-
+    <div className="space-y-8 sm:space-y-10">
+      <PageHeroHeader
+        kicker="Portofolio Media & Testimoni Publisinfo"
+        title={
+          <h1
+            className="font-sans text-2xl sm:text-3xl lg:text-4xl font-extrabold tracking-tight leading-[1.12]"
+            style={{ textWrap: 'balance' }}
+          >
+            Contoh Tayangan dari{' '}
+            <span className="text-[#B82800] dark:text-[#FFAD66]">
+              Berbagai Media
+            </span>
+          </h1>
+        }
+        description="Pilih kategori atau cari nama media yang kamu cari disini."
+        rightSlot={
           <button
             type="button"
             onClick={() => onNavigate('testimoni')}
-            className="group inline-flex items-center gap-2 px-4 py-2.5 text-xs sm:text-sm font-bold text-[#E33100] dark:text-[#FF7A2F] liquid-glass-pill hover:border-[#E33100]/60 dark:hover:border-[#FF7A2F]/60 rounded-xl transition-all whitespace-nowrap shrink-0 self-start lg:self-auto"
+            className="group inline-flex items-center gap-2 px-4 py-2.5 text-xs sm:text-sm font-bold text-[#141210] dark:text-white bg-white/92 dark:bg-white/14 hover:bg-white dark:hover:bg-white/24 backdrop-blur-md border border-white/80 dark:border-white/25 rounded-full transition-all whitespace-nowrap shadow-sm"
           >
             <span className="inline-flex items-center gap-0.5 text-amber-500">
               <Star className="h-3.5 w-3.5 fill-amber-400 text-amber-400" aria-hidden="true" />
@@ -131,74 +128,75 @@ export function PortfolioSection({ onSelectPortfolio, onNavigate }: PortfolioSec
               aria-hidden="true"
             />
           </button>
-        </div>
+        }
+        bottomSlot={
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-3 items-center">
+            <div className="relative lg:col-span-4">
+              <Search
+                className="h-4 w-4 text-[#0F294D]/75 dark:text-slate-300 absolute left-3.5 top-1/2 -translate-y-1/2 z-10 pointer-events-none"
+                aria-hidden="true"
+              />
+              <input
+                type="text"
+                value={searchQuery}
+                onChange={(e) => handleSearchChange(e.target.value)}
+                placeholder="Cari media pilihan kamu"
+                aria-label="Cari media pilihan kamu"
+                className="w-full h-10 pl-10 pr-9 text-xs sm:text-sm bg-white/95 dark:bg-[#121622]/90 border border-sky-200/90 dark:border-white/25 rounded-xl text-[#0B2242] dark:text-white placeholder:text-[#475569] dark:placeholder:text-slate-300 focus:outline-none focus:ring-2 focus:ring-[#0B5CC4]/40 dark:focus:ring-[#FF7A2F] transition-all shadow-sm"
+              />
+              {searchQuery && (
+                <button
+                  type="button"
+                  onClick={() => handleSearchChange('')}
+                  aria-label="Hapus pencarian"
+                  className="absolute right-2.5 top-1/2 -translate-y-1/2 p-1 rounded-lg text-[#475569] dark:text-slate-300 hover:text-[#B82800] dark:hover:text-[#FF7A2F] transition-colors"
+                >
+                  <X className="h-3.5 w-3.5" aria-hidden="true" />
+                </button>
+              )}
+            </div>
 
-        <div className="flex flex-col lg:flex-row lg:items-center gap-3">
-          <div className="relative flex-1 lg:max-w-md">
-            <Search
-              className="h-4 w-4 text-[#78716C] dark:text-[#A8A29E] absolute left-3.5 top-1/2 -translate-y-1/2 z-10 pointer-events-none"
-              aria-hidden="true"
-            />
-            <input
-              type="text"
-              value={searchQuery}
-              onChange={(e) => handleSearchChange(e.target.value)}
-              placeholder="Cari media pilihan kamu"
-              aria-label="Cari media pilihan kamu"
-              className="w-full pl-10 pr-9 py-2.5 text-xs sm:text-sm liquid-glass-pill rounded-xl text-[#141210] dark:text-[#F5F2EE] placeholder:text-[#78716C] dark:placeholder:text-[#A8A29E] focus:outline-none focus:border-[#E33100] dark:focus:border-[#FF7A2F] transition-colors"
-            />
-            {searchQuery && (
+            <div
+              role="tablist"
+              aria-label="Filter portofolio berdasarkan kategori"
+              className="lg:col-span-8 flex flex-wrap lg:justify-end items-center gap-2"
+            >
               <button
                 type="button"
-                onClick={() => handleSearchChange('')}
-                aria-label="Hapus pencarian"
-                className="absolute right-2.5 top-1/2 -translate-y-1/2 p-1 rounded-lg text-[#78716C] dark:text-[#A8A29E] hover:text-[#E33100] dark:hover:text-[#FF7A2F] transition-colors"
+                role="tab"
+                aria-selected={activeCategory === 'Semua'}
+                onClick={() => handleCategoryChange('Semua')}
+                className={`h-9 px-3.5 text-xs font-bold rounded-full transition-all whitespace-nowrap ${
+                  activeCategory === 'Semua'
+                    ? 'bg-[#0B2242] dark:bg-gradient-to-r dark:from-[#E33100] dark:to-[#FF6219] text-white shadow-sm'
+                    : 'bg-white/95 dark:bg-white/15 text-[#0F294D] dark:text-white hover:bg-white dark:hover:bg-white/25 border border-sky-200/90 dark:border-white/20 shadow-xs'
+                }`}
               >
-                <X className="h-3.5 w-3.5" aria-hidden="true" />
+                Semua
               </button>
-            )}
+              {PORTFOLIO_CATEGORIES.map((category) => {
+                const isActive = activeCategory === category;
+                return (
+                  <button
+                    key={category}
+                    type="button"
+                    role="tab"
+                    aria-selected={isActive}
+                    onClick={() => handleCategoryChange(category)}
+                    className={`h-9 px-3.5 text-xs font-bold rounded-full transition-all whitespace-nowrap ${
+                      isActive
+                        ? 'bg-[#0B2242] dark:bg-gradient-to-r dark:from-[#E33100] dark:to-[#FF6219] text-white shadow-sm'
+                        : 'bg-white/95 dark:bg-white/15 text-[#0F294D] dark:text-white hover:bg-white dark:hover:bg-white/25 border border-sky-200/90 dark:border-white/20 shadow-xs'
+                    }`}
+                  >
+                    {category}
+                  </button>
+                );
+              })}
+            </div>
           </div>
-
-          <div
-            role="tablist"
-            aria-label="Filter portofolio berdasarkan kategori"
-            className="flex flex-wrap items-center gap-2"
-          >
-            <button
-              type="button"
-              role="tab"
-              aria-selected={activeCategory === 'Semua'}
-              onClick={() => handleCategoryChange('Semua')}
-              className={`px-3.5 py-2 text-xs font-bold rounded-xl transition-all whitespace-nowrap ${
-                activeCategory === 'Semua'
-                  ? 'bg-gradient-to-r from-[#E33100]/95 to-[#FF6219]/95 text-white border border-white/25 shadow-sm'
-                  : 'liquid-glass-pill text-[#57524C] dark:text-[#A8A29E] hover:border-[#E33100] dark:hover:border-[#FF7A2F]'
-              }`}
-            >
-              Semua
-            </button>
-            {PORTFOLIO_CATEGORIES.map((category) => {
-              const isActive = activeCategory === category;
-              return (
-                <button
-                  key={category}
-                  type="button"
-                  role="tab"
-                  aria-selected={isActive}
-                  onClick={() => handleCategoryChange(category)}
-                  className={`px-3.5 py-2 text-xs font-bold rounded-xl transition-all whitespace-nowrap ${
-                    isActive
-                      ? 'bg-gradient-to-r from-[#E33100]/95 to-[#FF6219]/95 text-white border border-white/25 shadow-sm'
-                      : 'liquid-glass-pill text-[#57524C] dark:text-[#A8A29E] hover:border-[#E33100] dark:hover:border-[#FF7A2F]'
-                  }`}
-                >
-                  {category}
-                </button>
-              );
-            })}
-          </div>
-        </div>
-      </header>
+        }
+      />
 
       {filteredPortfolios.length > 0 ? (
         <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-5">
@@ -206,7 +204,7 @@ export function PortfolioSection({ onSelectPortfolio, onNavigate }: PortfolioSec
           <article
             key={item.id}
             onClick={() => onSelectPortfolio(item)}
-            className="group cursor-pointer flex flex-col justify-between liquid-glass-surface rounded-2xl overflow-hidden transition-all duration-200 hover:-translate-y-0.5 hover:border-[#E33100]/65 dark:hover:border-[#FF7A2F]/65 hover:shadow-lg"
+            className="group cursor-pointer flex flex-col justify-between liquid-glass-surface rounded-[24px] overflow-hidden transition-all duration-300 hover:-translate-y-1 hover:border-[#E33100]/65 dark:hover:border-[#FF7A2F]/65 hover:shadow-xl"
           >
             <div>
               <div className="relative">
@@ -240,7 +238,7 @@ export function PortfolioSection({ onSelectPortfolio, onNavigate }: PortfolioSec
                       {item.tier}
                     </span>
                   </div>
-                  <div className="flex flex-wrap items-center gap-x-2 gap-y-0.5 text-[11px] font-medium text-[#78716C] dark:text-[#A8A29E]">
+                  <div className="flex flex-wrap items-center gap-x-2 gap-y-0.5 text-[11px] font-medium text-[#57524C] dark:text-[#B8B0A8]">
                     <span>{item.mediaDomain}</span>
                     <span aria-hidden="true">·</span>
                     <span>{item.publishedDate}</span>
@@ -346,7 +344,7 @@ export function PortfolioSection({ onSelectPortfolio, onNavigate }: PortfolioSec
         </div>
       )}
 
-      {filteredPortfolios.length > 0 && (
+      {filteredPortfolios.length > 0 && !hasMore && (
         <div className="pt-2 text-center">
           <p className="font-display text-lg sm:text-xl font-bold bg-gradient-to-r from-[#E33100] to-[#FF6219] dark:from-[#FF7A2F] dark:to-amber-400 bg-clip-text text-transparent">
             Dan masih banyak lagi ++
@@ -354,7 +352,8 @@ export function PortfolioSection({ onSelectPortfolio, onNavigate }: PortfolioSec
         </div>
       )}
 
-      <section className="pt-6 border-t border-stone-200 dark:border-white/10 space-y-5">
+      <RevealOnScroll>
+        <section className="pt-6 border-t border-stone-200 dark:border-white/10 space-y-5">
         <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-3">
           <div>
             <p className="text-xs font-bold text-[#E33100] dark:text-[#FF7A2F] mb-1">
@@ -447,6 +446,7 @@ export function PortfolioSection({ onSelectPortfolio, onNavigate }: PortfolioSec
           </div>
         </div>
       </section>
+      </RevealOnScroll>
     </div>
   );
 }

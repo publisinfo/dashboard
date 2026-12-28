@@ -2,7 +2,7 @@
 @custom-variant dark (&:where(.dark, .dark *));
 
 @theme {
-  --font-display: "Bricolage Grotesque", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
   --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
 }
 
@@ -332,6 +332,263 @@ html.dark .liquid-glass-pill {
   animation: ambientFloat 14s ease-in-out infinite;
 }
 
+/* Exploratory Atmospheric Hero & Motion System */
+.hero-sky-canvas {
+  background:
+    radial-gradient(62% 46% at 82% 20%, rgba(255, 255, 255, 0.82) 0%, rgba(255, 255, 255, 0.24) 44%, transparent 74%),
+    radial-gradient(56% 42% at 14% 32%, rgba(255, 255, 255, 0.68) 0%, rgba(255, 255, 255, 0.16) 46%, transparent 74%),
+    linear-gradient(180deg, #5AB6FF 0%, #8ED0FF 30%, #C2E5FF 62%, #E8F5FF 85%, #F8FCFF 100%);
+}
+
+html.dark .hero-sky-canvas {
+  background:
+    linear-gradient(180deg, #0B1933 0%, #0F254D 38%, #101F3B 70%, #1A1412 100%);
+}
+
+.hero-horizon-glow {
+  background:
+    radial-gradient(54% 44% at 82% 16%, rgba(255, 252, 232, 0.68) 0%, rgba(255, 240, 194, 0.18) 46%, transparent 76%),
+    radial-gradient(56% 46% at 22% 76%, rgba(255, 255, 255, 0.72) 0%, transparent 72%);
+}
+
+html.dark .hero-horizon-glow {
+  background:
+    radial-gradient(58% 48% at 76% 74%, rgba(255, 118, 42, 0.28) 0%, rgba(227, 49, 0, 0.12) 44%, transparent 76%),
+    radial-gradient(54% 46% at 22% 76%, rgba(56, 189, 248, 0.2) 0%, transparent 72%);
+}
+
+/* Seamless Boxless Natural Gradient for Sub-Page Headers */
+.page-header-natural-grad {
+  background:
+    radial-gradient(56% 76% at 86% 20%, rgba(255, 255, 255, 0.9) 0%, rgba(255, 255, 255, 0.36) 44%, transparent 76%),
+    radial-gradient(48% 72% at 14% 24%, rgba(255, 255, 255, 0.78) 0%, rgba(255, 255, 255, 0.22) 48%, transparent 74%),
+    radial-gradient(44% 60% at 50% 62%, rgba(255, 255, 255, 0.65) 0%, transparent 72%),
+    linear-gradient(
+      180deg,
+      #68BEFF 0%,
+      #9CD6FF 38%,
+      #CBE9FF 66%,
+      #EBF6FF 86%,
+      rgba(247, 250, 255, 0) 100%
+    );
+}
+
+html.dark .page-header-natural-grad {
+  background:
+    radial-gradient(65% 85% at 82% 20%, rgba(255, 118, 42, 0.26) 0%, rgba(227, 49, 0, 0.08) 46%, transparent 74%),
+    radial-gradient(58% 82% at 16% 24%, rgba(56, 189, 248, 0.22) 0%, transparent 70%),
+    linear-gradient(
+      180deg,
+      #0B1933 0%,
+      #0F254D 48%,
+      rgba(16, 31, 59, 0.88) 70%,
+      rgba(13, 21, 38, 0.44) 84%,
+      rgba(9, 8, 12, 0) 100%
+    );
+}
+
+/* Media Tier Natural Gradients: Regular (Slate Silver) */
+.page-header-grad-regular {
+  background:
+    radial-gradient(56% 76% at 86% 20%, rgba(255, 255, 255, 0.88) 0%, rgba(255, 255, 255, 0.34) 44%, transparent 76%),
+    radial-gradient(48% 72% at 14% 24%, rgba(255, 255, 255, 0.72) 0%, rgba(255, 255, 255, 0.2) 48%, transparent 74%),
+    linear-gradient(
+      180deg,
+      #BAC7D8 0%,
+      #D3DDE9 38%,
+      #E7EDF4 66%,
+      #F4F7FA 86%,
+      rgba(247, 250, 255, 0) 100%
+    );
+}
+
+html.dark .page-header-grad-regular {
+  background:
+    radial-gradient(60% 80% at 82% 20%, rgba(148, 163, 184, 0.2) 0%, transparent 72%),
+    radial-gradient(52% 76% at 16% 26%, rgba(100, 116, 139, 0.18) 0%, transparent 70%),
+    linear-gradient(
+      180deg,
+      #1E293B 0%,
+      #162031 48%,
+      rgba(15, 23, 42, 0.84) 70%,
+      rgba(11, 14, 22, 0.4) 86%,
+      rgba(9, 8, 12, 0) 100%
+    );
+}
+
+/* Media Tier Natural Gradients: Platinum & Bundling (Publisinfo Orange) */
+.page-header-grad-platinum {
+  background:
+    radial-gradient(56% 76% at 86% 20%, rgba(255, 245, 235, 0.9) 0%, rgba(255, 235, 215, 0.38) 44%, transparent 76%),
+    radial-gradient(48% 72% at 14% 24%, rgba(255, 238, 224, 0.76) 0%, rgba(255, 220, 195, 0.22) 48%, transparent 74%),
+    linear-gradient(
+      180deg,
+      #FFAB7A 0%,
+      #FFCBA8 38%,
+      #FFE4D1 66%,
+      #FFF3EA 86%,
+      rgba(255, 255, 255, 0) 100%
+    );
+}
+
+html.dark .page-header-grad-platinum {
+  background:
+    radial-gradient(60% 82% at 82% 20%, rgba(255, 98, 25, 0.34) 0%, rgba(227, 49, 0, 0.12) 48%, transparent 76%),
+    radial-gradient(52% 76% at 16% 26%, rgba(255, 140, 66, 0.2) 0%, transparent 70%),
+    linear-gradient(
+      180deg,
+      #4A1506 0%,
+      #331005 48%,
+      rgba(36, 14, 8, 0.85) 70%,
+      rgba(20, 11, 10, 0.42) 86%,
+      rgba(9, 8, 12, 0) 100%
+    );
+}
+
+/* Media Tier Natural Gradients: Premium (Champagne Gold Amber) */
+.page-header-grad-premium {
+  background:
+    radial-gradient(56% 76% at 86% 20%, rgba(255, 252, 235, 0.92) 0%, rgba(254, 243, 199, 0.42) 44%, transparent 76%),
+    radial-gradient(48% 72% at 14% 24%, rgba(255, 248, 220, 0.8) 0%, rgba(253, 230, 138, 0.24) 48%, transparent 74%),
+    linear-gradient(
+      180deg,
+      #FCD377 0%,
+      #FDE3A2 38%,
+      #FEF1CB 66%,
+      #FFF9E9 86%,
+      rgba(255, 255, 255, 0) 100%
+    );
+}
+
+html.dark .page-header-grad-premium {
+  background:
+    radial-gradient(60% 82% at 82% 20%, rgba(245, 158, 11, 0.3) 0%, rgba(180, 83, 9, 0.12) 48%, transparent 76%),
+    radial-gradient(52% 76% at 16% 26%, rgba(251, 191, 36, 0.18) 0%, transparent 70%),
+    linear-gradient(
+      180deg,
+      #3D2404 0%,
+      #2A1904 48%,
+      rgba(28, 18, 6, 0.86) 70%,
+      rgba(16, 12, 8, 0.42) 86%,
+      rgba(9, 8, 12, 0) 100%
+    );
+}
+
+@keyframes cloudDriftSlow {
+  0%, 100% {
+    transform: translate3d(-3%, 0, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(4%, -8px, 0) scale(1.06);
+  }
+}
+
+@keyframes cloudDriftMid {
+  0%, 100% {
+    transform: translate3d(3%, 0, 0) scale(1.02);
+  }
+  50% {
+    transform: translate3d(-4%, 10px, 0) scale(0.98);
+  }
+}
+
+@keyframes floatGentle {
+  0%, 100% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(0, -7px, 0);
+  }
+}
+
+@keyframes ctaShimmer {
+  0% {
+    transform: translateX(-120%) skewX(-18deg);
+  }
+  100% {
+    transform: translateX(260%) skewX(-18deg);
+  }
+}
+
+.animate-cloud-slow {
+  animation: cloudDriftSlow 22s ease-in-out infinite;
+}
+
+.animate-cloud-mid {
+  animation: cloudDriftMid 17s ease-in-out infinite;
+}
+
+.animate-float-gentle {
+  animation: floatGentle 6s ease-in-out infinite;
+}
+
+.btn-shimmer {
+  position: relative;
+  overflow: hidden;
+}
+
+.btn-shimmer::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  width: 45%;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(255, 255, 255, 0.28) 50%,
+    transparent 100%
+  );
+  transform: translateX(-120%) skewX(-18deg);
+  transition: transform 0.65s cubic-bezier(0.16, 1, 0.3, 1);
+  pointer-events: none;
+}
+
+.btn-shimmer:hover::after {
+  animation: ctaShimmer 850ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.reveal-up {
+  opacity: 0;
+  transform: translate3d(0, 22px, 0) scale(0.985);
+  transition:
+    opacity 620ms cubic-bezier(0.16, 1, 0.3, 1),
+    transform 620ms cubic-bezier(0.16, 1, 0.3, 1);
+  will-change: transform, opacity;
+}
+
+.reveal-up.is-visible {
+  opacity: 1;
+  transform: translate3d(0, 0, 0) scale(1);
+}
+
+.frosted-stat-dock {
+  background: rgba(255, 255, 255, 0.92);
+  backdrop-filter: blur(22px) saturate(180%);
+  -webkit-backdrop-filter: blur(22px) saturate(180%);
+  border: 1px solid rgba(186, 224, 255, 0.9);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 1),
+    0 20px 45px -18px rgba(14, 72, 138, 0.18);
+}
+
+html.dark .frosted-stat-dock {
+  background: rgba(14, 18, 28, 0.88);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.14),
+    0 24px 50px -18px rgba(0, 0, 0, 0.72);
+}
+
+.hero-arc-card {
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  transform-style: preserve-3d;
+  transition:
+    transform 560ms cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 460ms cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 320ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
@@ -341,7 +598,18 @@ html.dark .liquid-glass-pill {
   .animate-phrase-swipe-in,
   .animate-phrase-swipe-out,
   .animate-marquee,
-  .animate-ambient-float {
+  .animate-ambient-float,
+  .animate-cloud-slow,
+  .animate-cloud-mid,
+  .animate-float-gentle {
+    animation: none;
+  }
+  .reveal-up {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+  .btn-shimmer:hover::after {
     animation: none;
   }
   *, *::before, *::after {

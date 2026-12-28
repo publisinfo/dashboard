@@ -6,6 +6,8 @@ import {
   buildWhatsAppUrl,
 } from '../data/publisinfoData';
 import { EditorialImage } from './EditorialImage';
+import { PageHeroHeader } from './PageHeroHeader';
+import { RevealOnScroll } from './RevealOnScroll';
 
 interface AdvantagesViewProps {
   onNavigate: (page: PageId) => void;
@@ -17,27 +19,24 @@ export function AdvantagesView({ onNavigate }: AdvantagesViewProps) {
   );
 
   return (
-    <div className="space-y-10">
-      <header className="pb-6 border-b border-stone-200 dark:border-white/10">
-        <div className="text-xs font-bold text-[#E33100] dark:text-[#FF7A2F] mb-2">
-          Kenapa Memilih Publisinfo?
-        </div>
-        <h1
-          className="font-display text-3xl sm:text-4xl font-bold tracking-tight text-[#141210] dark:text-[#F5F2EE] mb-3"
-          style={{ textWrap: 'balance' }}
-        >
-          5 Kelebihan Utama{' '}
-          <span className="bg-gradient-to-r from-[#E33100] to-[#FF6219] dark:from-[#FF6219] dark:to-amber-400 bg-clip-text text-transparent">
-            Publikasi Bersama Publisinfo.
-          </span>
-        </h1>
-        <p className="text-sm sm:text-base text-[#57524C] dark:text-[#A8A29E] max-w-2xl leading-relaxed">
-          Dari Anda, Untuk Jangkau Mereka — seluruh proses penulisan, penyuntingan, hingga jaminan
-          tayang di 200+ portal media kami siapkan agar Anda cukup fokus pada pesan utama Anda.
-        </p>
-      </header>
+    <div className="space-y-8 sm:space-y-10">
+      <PageHeroHeader
+        kicker="Kenapa Memilih Publisinfo?"
+        title={
+          <h1
+            className="font-sans text-2xl sm:text-3xl lg:text-4xl font-extrabold tracking-tight leading-[1.12]"
+            style={{ textWrap: 'balance' }}
+          >
+            5 Kelebihan Utama{' '}
+            <span className="text-[#B82800] dark:text-[#FFAD66]">
+              Publikasi Bersama Publisinfo.
+            </span>
+          </h1>
+        }
+        description="Dari Anda, Untuk Jangkau Mereka — seluruh proses penulisan, penyuntingan, hingga jaminan tayang di 200+ portal media kami siapkan agar Anda cukup fokus pada pesan utama Anda."
+      />
 
-      <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-start">
+      <RevealOnScroll className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-start">
         <div className="lg:col-span-7 divide-y divide-stone-200 dark:divide-white/10 border-b border-stone-200 dark:border-white/10">
           {ADVANTAGES.map((adv) => (
             <div key={adv.number} className="py-5 first:pt-0">
@@ -133,7 +132,7 @@ export function AdvantagesView({ onNavigate }: AdvantagesViewProps) {
             </div>
           </div>
         </div>
-      </div>
+      </RevealOnScroll>
     </div>
   );
 }

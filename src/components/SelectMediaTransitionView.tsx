@@ -17,6 +17,8 @@ import {
   buildWhatsAppUrl,
 } from '../data/publisinfoData';
 import { MediaTierIcon } from './MediaTierIcon';
+import { PageHeroHeader } from './PageHeroHeader';
+import { RevealOnScroll } from './RevealOnScroll';
 
 interface SelectMediaTransitionViewProps {
   onNavigate: (page: PageId) => void;
@@ -125,47 +127,43 @@ export function SelectMediaTransitionView({ onNavigate }: SelectMediaTransitionV
 
   return (
     <div className="space-y-8">
-      <header className="pb-6 border-b border-stone-200 dark:border-white/10 flex flex-col lg:flex-row lg:items-end justify-between gap-4">
-        <div>
-          <div className="text-xs font-bold text-[#E33100] dark:text-[#FF7A2F] mb-2">
-            Pilih Kategori Media
-          </div>
+      <PageHeroHeader
+        kicker="Pilih Kategori Media"
+        title={
           <h1
-            className="font-display text-3xl sm:text-4xl font-bold tracking-tight text-[#141210] dark:text-[#F5F2EE] mb-2.5"
+            className="font-sans text-2xl sm:text-3xl lg:text-4xl font-extrabold tracking-tight leading-[1.12]"
             style={{ textWrap: 'balance' }}
           >
             Ingin Publikasi di{' '}
-            <span className="bg-gradient-to-r from-[#E33100] to-[#FF6219] dark:from-[#FF6219] dark:to-amber-400 bg-clip-text text-transparent">
+            <span className="text-[#B82800] dark:text-[#FFAD66]">
               Kategori Media Mana?
             </span>
           </h1>
-          <p className="text-sm sm:text-base text-[#57524C] dark:text-[#A8A29E] max-w-2xl leading-relaxed">
-            Silakan pilih kategori media sesuai target publikasi Anda untuk langsung melihat daftar
-            medianya dan memasukkannya ke keranjang.
-          </p>
-        </div>
+        }
+        description="Silakan pilih kategori media sesuai target publikasi Anda untuk langsung melihat daftar medianya dan memasukkannya ke keranjang."
+        rightSlot={
+          <button
+            type="button"
+            onClick={() => onNavigate('perbedaan')}
+            className="group inline-flex items-center gap-2 px-4 py-2.5 text-xs sm:text-sm font-bold text-[#141210] dark:text-white bg-white/92 dark:bg-white/14 hover:bg-white dark:hover:bg-white/24 backdrop-blur-md border border-white/80 dark:border-white/25 rounded-full transition-all whitespace-nowrap shadow-sm"
+          >
+            <GitCompareArrows className="h-4 w-4 shrink-0 text-[#E33100] dark:text-amber-300" aria-hidden="true" />
+            <span>Lihat Perbedaan Lengkap</span>
+            <ArrowRight
+              className="h-3.5 w-3.5 transition-transform duration-200 group-hover:translate-x-0.5"
+              aria-hidden="true"
+            />
+          </button>
+        }
+      />
 
-        <button
-          type="button"
-          onClick={() => onNavigate('perbedaan')}
-          className="group inline-flex items-center gap-1.5 text-xs sm:text-sm font-bold text-[#E33100] dark:text-[#FF7A2F] hover:underline whitespace-nowrap shrink-0"
-        >
-          <GitCompareArrows className="h-4 w-4 shrink-0" aria-hidden="true" />
-          <span>Lihat Perbedaan Lengkap</span>
-          <ArrowRight
-            className="h-3.5 w-3.5 transition-transform duration-200 group-hover:translate-x-0.5"
-            aria-hidden="true"
-          />
-        </button>
-      </header>
-
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-5 items-stretch">
+      <RevealOnScroll className="grid grid-cols-1 md:grid-cols-2 gap-5 items-stretch">
         {options.map((item) => (
           <button
             key={item.pageId}
             type="button"
             onClick={() => onNavigate(item.pageId)}
-            className={`group text-left rounded-2xl p-5 sm:p-6 transition-all duration-200 hover:-translate-y-0.5 flex flex-col justify-between focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#E33100] ${item.cardStyle}`}
+            className={`group text-left rounded-[24px] p-5 sm:p-6 transition-all duration-300 hover:-translate-y-1 flex flex-col justify-between focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#E33100] ${item.cardStyle}`}
           >
             <div>
               <div className="flex items-start justify-between gap-3 mb-3">
@@ -247,7 +245,7 @@ export function SelectMediaTransitionView({ onNavigate }: SelectMediaTransitionV
             </div>
           </button>
         ))}
-      </div>
+      </RevealOnScroll>
 
       <div className="pt-5 border-t border-stone-200 dark:border-white/10 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <p className="text-xs sm:text-sm text-[#57524C] dark:text-[#A8A29E]">

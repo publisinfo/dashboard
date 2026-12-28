@@ -51,9 +51,9 @@ function getInitialPage(): PageId {
 
 function getInitialTheme(): boolean {
   try {
-    return localStorage.getItem(THEME_STORAGE_KEY) !== 'light';
+    return localStorage.getItem(THEME_STORAGE_KEY) === 'dark';
   } catch {
-    return true;
+    return false;
   }
 }
 
@@ -202,15 +202,34 @@ export default function App() {
   };
 
   return (
-    <div className="relative min-h-screen flex flex-col bg-gradient-to-br from-[#FBF6F1] via-[#FFF9F4] to-[#F3ECE6] dark:from-[#080707] dark:via-[#120C09] dark:to-[#09080A] text-[#141210] dark:text-[#F5F2EE] transition-colors duration-300">
+    <div className="relative min-h-screen flex flex-col bg-gradient-to-br from-[#F7FAFF] via-[#FFFFFF] to-[#F1F5FA] dark:from-[#07090F] dark:via-[#0B0E16] dark:to-[#09080C] text-[#141210] dark:text-[#F5F2EE] transition-colors duration-300">
       <div
         className="pointer-events-none fixed inset-0 overflow-hidden z-0"
         aria-hidden="true"
       >
-        <div className="absolute -top-32 -right-24 w-[520px] h-[520px] rounded-full bg-gradient-to-br from-[#FF6219]/22 via-amber-300/18 to-transparent dark:from-[#FF6219]/20 dark:via-orange-700/15 blur-3xl animate-ambient-float" />
-        <div className="absolute top-[38%] -left-32 w-[440px] h-[440px] rounded-full bg-gradient-to-tr from-sky-300/20 via-orange-200/18 to-transparent dark:from-sky-500/12 dark:via-orange-900/10 blur-3xl" />
-        <div className="absolute -bottom-32 right-[18%] w-[480px] h-[480px] rounded-full bg-gradient-to-tl from-amber-300/20 via-[#FF6219]/12 to-transparent dark:from-amber-600/12 dark:via-[#E33100]/12 blur-3xl" />
+        <div className="absolute -top-32 -right-24 w-[520px] h-[520px] rounded-full bg-gradient-to-br from-sky-300/22 via-blue-200/14 to-transparent dark:from-[#FF6219]/16 dark:via-sky-700/14 blur-3xl animate-ambient-float" />
+        <div className="absolute top-[38%] -left-32 w-[440px] h-[440px] rounded-full bg-gradient-to-tr from-sky-300/18 via-orange-200/10 to-transparent dark:from-sky-500/12 dark:via-indigo-900/12 blur-3xl" />
+        <div className="absolute -bottom-32 right-[18%] w-[480px] h-[480px] rounded-full bg-gradient-to-tl from-orange-200/14 via-sky-200/14 to-transparent dark:from-amber-600/10 dark:via-[#E33100]/10 blur-3xl" />
       </div>
+
+      {activePage !== 'beranda' && (
+        <div
+          className={`pointer-events-none absolute inset-x-0 top-0 h-[560px] sm:h-[490px] lg:h-[430px] overflow-hidden z-0 transition-all duration-300 ${
+            activePage === 'regular'
+              ? 'page-header-grad-regular'
+              : activePage === 'platinum' || activePage === 'bundling'
+              ? 'page-header-grad-platinum'
+              : activePage === 'premium'
+              ? 'page-header-grad-premium'
+              : 'page-header-natural-grad'
+          }`}
+          aria-hidden="true"
+        >
+          <div className="pointer-events-none absolute -top-10 left-[4%] w-[440px] h-[220px] rounded-full bg-white/70 dark:bg-white/6 blur-3xl animate-cloud-slow" />
+          <div className="pointer-events-none absolute top-[14%] right-[2%] w-[480px] h-[240px] rounded-full bg-white/75 dark:bg-white/5 blur-3xl animate-cloud-mid" />
+          <div className="pointer-events-none absolute bottom-[10%] left-[38%] w-[420px] h-[180px] rounded-full bg-white/65 dark:bg-white/4 blur-3xl animate-cloud-slow" />
+        </div>
+      )}
 
       <AppHeader
         activePage={activePage}

@@ -15,6 +15,7 @@ import {
 import { MediaCatalogItem, MediaTier, PageId, buildWhatsAppUrl } from '../data/publisinfoData';
 import { CartItem } from '../hooks/usePublisinfoStore';
 import { MediaTierIcon } from './MediaTierIcon';
+import { PageHeroHeader } from './PageHeroHeader';
 
 interface MediaCatalogViewProps {
   tier: Exclude<MediaTier, 'bundling'>;
@@ -101,48 +102,54 @@ export function MediaCatalogView({
 
   return (
     <div className="space-y-6">
-      <header className="pb-5 border-b border-stone-200 dark:border-white/10">
-        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-          <div className="flex items-center gap-3.5">
-            <MediaTierIcon tier={tier} className="w-11 h-11" />
-            <div>
-              <div className={`text-xs font-bold ${tierAccentText}`}>
-                {tierLabel} · Estimasi: {etaBanner}
-              </div>
-              <h1 className="font-display text-2xl sm:text-3xl font-bold tracking-tight text-[#141210] dark:text-[#F5F2EE]">
-                {title}
-              </h1>
-              <div className={`text-xs sm:text-sm font-bold mt-0.5 tabular-nums ${tierAccentText}`}>
-                {startingPriceLabel}
-              </div>
-            </div>
-          </div>
-
+      <PageHeroHeader
+        accentTone={tier}
+        leading={<MediaTierIcon tier={tier} className="w-12 h-12 ring-2 ring-white/50 rounded-2xl shadow-md" />}
+        kicker={`${tierLabel} · Estimasi: ${etaBanner}`}
+        title={
+          <h1 className="font-sans text-2xl sm:text-3xl font-extrabold tracking-tight leading-tight">
+            {title}
+          </h1>
+        }
+        description={
+          <span
+            className={`font-bold tabular-nums ${
+              tier === 'regular'
+                ? 'text-[#0F172A] dark:text-white'
+                : tier === 'platinum'
+                ? 'text-[#2E0F03] dark:text-white'
+                : 'text-[#2D1A02] dark:text-white'
+            }`}
+          >
+            {startingPriceLabel}
+          </span>
+        }
+        rightSlot={
           <div className="flex items-center gap-2 shrink-0">
             <button
               type="button"
               onClick={() => onNavigate('perbedaan')}
-              className="px-3.5 py-2 text-xs font-bold text-[#141210] dark:text-[#F5F2EE] liquid-glass-pill hover:border-[#E33100]/50 dark:hover:border-[#FF7A2F]/50 rounded-xl transition-colors whitespace-nowrap"
+              className="px-4 py-2.5 text-xs font-bold text-[#141210] dark:text-white bg-white/90 dark:bg-white/14 hover:bg-white dark:hover:bg-white/24 backdrop-blur-md border border-white/75 dark:border-white/25 rounded-full transition-colors whitespace-nowrap shadow-sm"
             >
               Perbedaan Media
             </button>
             <button
               type="button"
               onClick={onOpenCart}
-              className={`inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-bold rounded-xl transition-all whitespace-nowrap shadow-xs ${activeButtonTheme}`}
+              className={`btn-shimmer inline-flex items-center gap-1.5 px-4 py-2.5 text-xs font-bold rounded-full transition-all whitespace-nowrap shadow-md ${activeButtonTheme}`}
             >
               <ShoppingBag className="h-3.5 w-3.5" aria-hidden="true" />
               <span>Keranjang ({totalCartItems})</span>
             </button>
           </div>
-        </div>
-      </header>
+        }
+      />
 
       <div className="space-y-2.5">
         <div className="flex flex-col sm:flex-row sm:items-center gap-2.5">
           <div className="relative flex-1">
             <Search
-              className="h-4 w-4 text-[#78716C] dark:text-[#A8A29E] absolute left-3.5 top-1/2 -translate-y-1/2 z-10"
+              className="h-4 w-4 text-[#57524C] dark:text-[#B8B0A8] absolute left-3.5 top-1/2 -translate-y-1/2 z-10"
               aria-hidden="true"
             />
             <input
@@ -151,7 +158,7 @@ export function MediaCatalogView({
               onChange={(e) => setSearchQuery(e.target.value)}
               placeholder={`Cari nama media (${items.length} pilihan)...`}
               aria-label={`Cari media ${tierLabel}`}
-              className="w-full pl-10 pr-3.5 py-2.5 text-xs sm:text-sm liquid-glass-pill rounded-xl text-[#141210] dark:text-[#F5F2EE] placeholder:text-[#78716C] dark:placeholder:text-[#A8A29E] focus:outline-none focus:border-[#E33100] dark:focus:border-[#FF7A2F]"
+              className="w-full pl-10 pr-3.5 py-2.5 text-xs sm:text-sm liquid-glass-pill rounded-xl text-[#141210] dark:text-[#F5F2EE] placeholder:text-[#57524C] dark:placeholder:text-[#B8B0A8] focus:outline-none focus:border-[#E33100] dark:focus:border-[#FF7A2F]"
             />
           </div>
 
@@ -162,7 +169,7 @@ export function MediaCatalogView({
               className={`px-3 py-2 text-xs font-semibold rounded-xl transition-colors whitespace-nowrap ${
                 filterMode === 'all'
                   ? `${activeButtonTheme} border border-white/20`
-                  : 'liquid-glass-pill text-[#57524C] dark:text-[#A8A29E] hover:text-[#141210] dark:hover:text-white'
+                  : 'liquid-glass-pill text-[#44403C] dark:text-[#C4BDB5] hover:text-[#141210] dark:hover:text-white'
               }`}
             >
               Semua ({items.length})
@@ -339,7 +346,7 @@ export function MediaCatalogView({
                           isExpressAddonChecked || isBlueBg
                             ? 'text-sky-600 dark:text-sky-400'
                             : tier === 'regular'
-                            ? 'text-slate-600 dark:text-slate-400'
+                            ? 'text-slate-700 dark:text-slate-200'
                             : tier === 'premium'
                             ? 'text-amber-700 dark:text-amber-400'
                             : 'text-[#E33100] dark:text-[#FF7A2F]'

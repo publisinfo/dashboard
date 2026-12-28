@@ -1,6 +1,8 @@
 import { ArrowRight, CheckCircle2, Clock, MessageCircle, XCircle, Zap } from 'lucide-react';
 import { MEDIA_COMPARISONS, PageId, buildWhatsAppUrl } from '../data/publisinfoData';
 import { MediaTierIcon } from './MediaTierIcon';
+import { PageHeroHeader } from './PageHeroHeader';
+import { RevealOnScroll } from './RevealOnScroll';
 
 interface ComparisonViewProps {
   onNavigate: (page: PageId) => void;
@@ -12,27 +14,24 @@ export function ComparisonView({ onNavigate }: ComparisonViewProps) {
   );
 
   return (
-    <div className="space-y-10">
-      <header className="pb-6 border-b border-stone-200 dark:border-white/10">
-        <div className="text-xs font-bold text-[#E33100] dark:text-[#FF7A2F] mb-2">
-          Panduan Pemilihan Kategori Media
-        </div>
-        <h1
-          className="font-display text-3xl sm:text-4xl font-bold tracking-tight text-[#141210] dark:text-[#F5F2EE] mb-3"
-          style={{ textWrap: 'balance' }}
-        >
-          Perbedaan{' '}
-          <span className="bg-gradient-to-r from-[#E33100] to-[#FF6219] dark:from-[#FF6219] dark:to-amber-400 bg-clip-text text-transparent">
-            Media Regular, Platinum, dan Premium.
-          </span>
-        </h1>
-        <p className="text-sm sm:text-base text-[#57524C] dark:text-[#A8A29E] max-w-2xl leading-relaxed">
-          Pahami karakteristik masing-masing kategori sebelum memasukkan media ke keranjang agar
-          hasil publikasi sesuai dengan tujuan tugas maupun promosi Anda.
-        </p>
-      </header>
+    <div className="space-y-8 sm:space-y-10">
+      <PageHeroHeader
+        kicker="Panduan Pemilihan Kategori Media"
+        title={
+          <h1
+            className="font-sans text-2xl sm:text-3xl lg:text-4xl font-extrabold tracking-tight leading-[1.12]"
+            style={{ textWrap: 'balance' }}
+          >
+            Perbedaan{' '}
+            <span className="text-[#B82800] dark:text-[#FFAD66]">
+              Media Regular, Platinum, dan Premium.
+            </span>
+          </h1>
+        }
+        description="Pahami karakteristik masing-masing kategori sebelum memasukkan media ke keranjang agar hasil publikasi sesuai dengan tujuan tugas maupun promosi Anda."
+      />
 
-      <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 items-stretch">
+      <RevealOnScroll className="grid grid-cols-1 lg:grid-cols-3 gap-6 items-stretch">
         {MEDIA_COMPARISONS.map((tier) => {
           const targetPage: PageId =
             tier.id === 'regular' ? 'regular' : tier.id === 'platinum' ? 'platinum' : 'premium';
@@ -61,7 +60,7 @@ export function ComparisonView({ onNavigate }: ComparisonViewProps) {
           return (
             <article
               key={tier.id}
-              className={`flex flex-col justify-between rounded-2xl p-6 transition-all duration-200 hover:-translate-y-0.5 ${cardTheme}`}
+              className={`flex flex-col justify-between rounded-[24px] p-6 transition-all duration-300 hover:-translate-y-1 ${cardTheme}`}
             >
               <div>
                 <div className="flex items-center gap-3 mb-3">
@@ -125,7 +124,7 @@ export function ComparisonView({ onNavigate }: ComparisonViewProps) {
               <button
                 type="button"
                 onClick={() => onNavigate(targetPage)}
-                className={`w-full inline-flex items-center justify-center gap-2 px-4 py-3 text-xs sm:text-sm font-bold rounded-xl transition-all whitespace-nowrap ${btnTheme}`}
+                className={`btn-shimmer w-full inline-flex items-center justify-center gap-2 px-4 py-3 text-xs sm:text-sm font-bold rounded-xl transition-all whitespace-nowrap ${btnTheme}`}
               >
                 <span>Buka Daftar {tier.title}</span>
                 <ArrowRight className="h-4 w-4 shrink-0" aria-hidden="true" />
@@ -133,7 +132,7 @@ export function ComparisonView({ onNavigate }: ComparisonViewProps) {
             </article>
           );
         })}
-      </div>
+      </RevealOnScroll>
 
       <div className="pt-6 border-t border-stone-200 dark:border-white/10 flex flex-col md:flex-row md:items-center justify-between gap-5">
         <div>

@@ -148,7 +148,7 @@ export function CartDrawer({
                           type="button"
                           onClick={() => onRemoveItem(item.id)}
                           aria-label={`Hapus ${item.name} dari keranjang`}
-                          className="p-1.5 text-[#78716C] dark:text-[#A8A29E] hover:text-red-600 dark:hover:text-red-400 rounded-md transition-colors shrink-0"
+                          className="p-1.5 text-[#57524C] dark:text-[#B8B0A8] hover:text-red-600 dark:hover:text-red-400 rounded-md transition-colors shrink-0"
                         >
                           <Trash2 className="h-4 w-4" />
                         </button>
@@ -212,7 +212,7 @@ export function CartDrawer({
                 <button
                   type="button"
                   onClick={onClearCart}
-                  className="text-xs font-semibold text-[#78716C] dark:text-[#A8A29E] hover:text-red-600 dark:hover:text-red-400 transition-colors"
+                  className="text-xs font-semibold text-[#57524C] dark:text-[#B8B0A8] hover:text-red-600 dark:hover:text-red-400 transition-colors"
                 >
                   Kosongkan Keranjang
                 </button>

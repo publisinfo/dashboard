@@ -6,6 +6,7 @@ import {
   buildWhatsAppUrl,
 } from '../data/publisinfoData';
 import { EditorialImage } from './EditorialImage';
+import { PageHeroHeader } from './PageHeroHeader';
 
 function getSocialIcon(id: string) {
   switch (id) {
@@ -33,40 +34,38 @@ export function ContactView() {
   );
 
   return (
-    <div className="space-y-10">
-      <header className="pb-6 border-b border-stone-200 dark:border-white/10 flex flex-col lg:flex-row lg:items-end justify-between gap-5">
-        <div>
-          <div className="text-xs font-bold text-[#E33100] dark:text-[#FF7A2F] mb-2">
-            Sosial Media &amp; Kontak Resmi Publisinfo
-          </div>
+    <div className="space-y-8 sm:space-y-10">
+      <PageHeroHeader
+        kicker="Sosial Media & Kontak Resmi Publisinfo"
+        title={
           <h1
-            className="font-display text-3xl sm:text-4xl font-bold tracking-tight text-[#141210] dark:text-[#F5F2EE] mb-3"
+            className="font-sans text-2xl sm:text-3xl lg:text-4xl font-extrabold tracking-tight leading-[1.12]"
             style={{ textWrap: 'balance' }}
           >
             Ikuti Kanal Resmi Kami atau{' '}
-            <span className="bg-gradient-to-r from-[#E33100] to-[#FF6219] dark:from-[#FF6219] dark:to-amber-400 bg-clip-text text-transparent">
+            <span className="text-[#B82800] dark:text-[#FFAD66]">
               Konsultasi Langsung.
             </span>
           </h1>
-          <p className="text-sm sm:text-base text-[#57524C] dark:text-[#A8A29E] max-w-2xl leading-relaxed">
+        }
+        description={
+          <>
             Nomor WhatsApp Business Resmi:{' '}
-            <strong className="tabular-nums text-[#141210] dark:text-[#F5F2EE]">
-              {WHATSAPP_DISPLAY}
-            </strong>
-            .
-          </p>
-        </div>
-
-        <a
-          href={consultWaUrl}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="inline-flex items-center justify-center gap-2 px-5 py-3 text-sm font-bold text-white bg-gradient-to-r from-[#E33100] to-[#FF6219] hover:from-[#CC2C00] hover:to-[#E33100] rounded-xl transition-all whitespace-nowrap shrink-0 shadow-md shadow-orange-500/20"
-        >
-          <MessageCircle className="h-4 w-4 shrink-0" aria-hidden="true" />
-          <span>Konsultasi Sekarang</span>
-        </a>
-      </header>
+            <strong className="tabular-nums text-[#08203E] dark:text-white">{WHATSAPP_DISPLAY}</strong>.
+          </>
+        }
+        rightSlot={
+          <a
+            href={consultWaUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="btn-shimmer inline-flex items-center justify-center gap-2 px-5 py-3 text-sm font-bold text-[#141210] dark:text-white bg-white/95 dark:bg-gradient-to-r dark:from-[#E33100] dark:to-[#FF6219] hover:scale-[1.02] rounded-full transition-all whitespace-nowrap shrink-0 shadow-md"
+          >
+            <MessageCircle className="h-4 w-4 shrink-0 text-[#E33100] dark:text-white" aria-hidden="true" />
+            <span>Konsultasi Sekarang</span>
+          </a>
+        }
+      />
 
       <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
         {SOCIAL_LINKS.map((social) => (
@@ -234,7 +233,7 @@ export function SiteFooter({ onNavigate }: SiteFooterProps) {
         </div>
       </div>
 
-      <div className="pt-5 flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs text-[#78716C] dark:text-[#78716C]">
+      <div className="pt-5 flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs text-[#57524C] dark:text-[#B8B0A8]">
         <p>© {new Date().getFullYear()} Publisinfo. Seluruh hak cipta dilindungi.</p>
         <p>200+ Media Massa &amp; Berita Indonesia</p>
       </div>

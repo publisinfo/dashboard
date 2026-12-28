@@ -8,6 +8,7 @@ import {
   PortfolioItem,
   buildWhatsAppUrl,
 } from '../data/publisinfoData';
+import { PageHeroHeader } from './PageHeroHeader';
 
 interface TestimonialsViewProps {
   onSelectPortfolio: (item: PortfolioItem) => void;
@@ -71,28 +72,22 @@ export function TestimonialsView({ onSelectPortfolio, onNavigate }: Testimonials
 
   return (
     <div className="space-y-8">
-      <header className="pb-6 border-b border-stone-200 dark:border-white/10 space-y-5">
-        <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-4">
-          <div>
-            <div className="text-xs font-bold text-[#E33100] dark:text-[#FF7A2F] mb-2">
-              Testimoni Customer Publisinfo
-            </div>
-            <h1
-              className="font-display text-3xl sm:text-4xl font-bold tracking-tight text-[#141210] dark:text-[#F5F2EE] mb-3"
-              style={{ textWrap: 'balance' }}
-            >
-              Kepuasan Pelanggan dengan{' '}
-              <span className="bg-gradient-to-r from-[#E33100] to-[#FF6219] dark:from-[#FF6219] dark:to-amber-400 bg-clip-text text-transparent">
-                Rating Bintang 5 Penuh.
-              </span>
-            </h1>
-            <p className="text-sm sm:text-base text-[#57524C] dark:text-[#A8A29E] max-w-2xl leading-relaxed">
-              Seluruh ulasan nyata dari mahasiswa, figur publik, pemilik UMKM, hingga tim komunikasi
-              perusahaan yang telah menerbitkan berita bersama Publisinfo.
-            </p>
-          </div>
-
-          <div className="liquid-glass-surface rounded-2xl px-4 py-3 flex items-center gap-3 shrink-0 self-start lg:self-auto">
+      <PageHeroHeader
+        kicker="Testimoni Customer Publisinfo"
+        title={
+          <h1
+            className="font-sans text-2xl sm:text-3xl lg:text-4xl font-extrabold tracking-tight leading-[1.12]"
+            style={{ textWrap: 'balance' }}
+          >
+            Kepuasan Pelanggan dengan{' '}
+            <span className="text-[#B82800] dark:text-[#FFAD66]">
+              Rating Bintang 5 Penuh.
+            </span>
+          </h1>
+        }
+        description="Seluruh ulasan nyata dari mahasiswa, figur publik, pemilik UMKM, hingga tim komunikasi perusahaan yang telah menerbitkan berita bersama Publisinfo."
+        rightSlot={
+          <div className="frosted-stat-dock rounded-2xl px-4 py-3 flex items-center gap-3">
             <div>
               <div className="flex items-center gap-1" aria-label="Rata-rata rating 5 dari 5 bintang">
                 {Array.from({ length: 5 }).map((_, idx) => (
@@ -103,55 +98,56 @@ export function TestimonialsView({ onSelectPortfolio, onNavigate }: Testimonials
                   />
                 ))}
               </div>
-              <div className="text-xs font-semibold text-[#57524C] dark:text-[#A8A29E] mt-1">
+              <div className="text-xs font-semibold text-[#1E293B] dark:text-slate-200 mt-1">
                 Ulasan Pelanggan Terverifikasi
               </div>
             </div>
-            <div className="pl-3 border-l border-black/10 dark:border-white/10 font-display text-2xl font-bold text-[#141210] dark:text-[#F5F2EE] tabular-nums">
+            <div className="pl-3 border-l border-slate-900/15 dark:border-white/20 font-sans text-2xl font-extrabold text-[#0F172A] dark:text-white tabular-nums">
               5.0
             </div>
           </div>
-        </div>
-
-        <div
-          role="tablist"
-          aria-label="Filter testimoni berdasarkan kategori pelanggan"
-          className="flex flex-wrap items-center gap-2"
-        >
-          <button
-            type="button"
-            role="tab"
-            aria-selected={activeCategory === 'Semua'}
-            onClick={() => handleCategoryChange('Semua')}
-            className={`px-3.5 py-2 text-xs font-bold rounded-xl transition-all whitespace-nowrap ${
-              activeCategory === 'Semua'
-                ? 'bg-gradient-to-r from-[#E33100]/95 to-[#FF6219]/95 text-white border border-white/25 shadow-sm'
-                : 'liquid-glass-pill text-[#57524C] dark:text-[#A8A29E] hover:border-[#E33100] dark:hover:border-[#FF7A2F]'
-            }`}
+        }
+        bottomSlot={
+          <div
+            role="tablist"
+            aria-label="Filter testimoni berdasarkan kategori pelanggan"
+            className="flex flex-wrap items-center gap-2"
           >
-            Semua
-          </button>
-          {PORTFOLIO_CATEGORIES.map((category) => {
-            const isActive = activeCategory === category;
-            return (
-              <button
-                key={category}
-                type="button"
-                role="tab"
-                aria-selected={isActive}
-                onClick={() => handleCategoryChange(category)}
-                className={`px-3.5 py-2 text-xs font-bold rounded-xl transition-all whitespace-nowrap ${
-                  isActive
-                    ? 'bg-gradient-to-r from-[#E33100]/95 to-[#FF6219]/95 text-white border border-white/25 shadow-sm'
-                    : 'liquid-glass-pill text-[#57524C] dark:text-[#A8A29E] hover:border-[#E33100] dark:hover:border-[#FF7A2F]'
-                }`}
-              >
-                {category}
-              </button>
-            );
-          })}
-        </div>
-      </header>
+            <button
+              type="button"
+              role="tab"
+              aria-selected={activeCategory === 'Semua'}
+              onClick={() => handleCategoryChange('Semua')}
+              className={`h-9 px-3.5 text-xs font-bold rounded-full transition-all whitespace-nowrap ${
+                activeCategory === 'Semua'
+                  ? 'bg-[#0B2242] dark:bg-gradient-to-r dark:from-[#E33100] dark:to-[#FF6219] text-white shadow-sm'
+                  : 'bg-white/95 dark:bg-white/15 text-[#0F294D] dark:text-white hover:bg-white dark:hover:bg-white/25 border border-sky-200/90 dark:border-white/20 shadow-xs'
+              }`}
+            >
+              Semua
+            </button>
+            {PORTFOLIO_CATEGORIES.map((category) => {
+              const isActive = activeCategory === category;
+              return (
+                <button
+                  key={category}
+                  type="button"
+                  role="tab"
+                  aria-selected={isActive}
+                  onClick={() => handleCategoryChange(category)}
+                  className={`h-9 px-3.5 text-xs font-bold rounded-full transition-all whitespace-nowrap ${
+                    isActive
+                      ? 'bg-[#0B2242] dark:bg-gradient-to-r dark:from-[#E33100] dark:to-[#FF6219] text-white shadow-sm'
+                      : 'bg-white/95 dark:bg-white/15 text-[#0F294D] dark:text-white hover:bg-white dark:hover:bg-white/25 border border-sky-200/90 dark:border-white/20 shadow-xs'
+                  }`}
+                >
+                  {category}
+                </button>
+              );
+            })}
+          </div>
+        }
+      />
 
       <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-x-4 gap-y-5 sm:gap-5 pt-2">
         {visibleReviews.map((item) => (
@@ -255,11 +251,13 @@ export function TestimonialsView({ onSelectPortfolio, onNavigate }: Testimonials
         </div>
       )}
 
-      <div className="pt-2 text-center">
-        <p className="font-display text-lg sm:text-xl font-bold bg-gradient-to-r from-[#E33100] to-[#FF6219] dark:from-[#FF7A2F] dark:to-amber-400 bg-clip-text text-transparent">
-          Dan masih banyak lagi ++
-        </p>
-      </div>
+      {filteredReviews.length > 0 && !hasMore && (
+        <div className="pt-2 text-center">
+          <p className="font-display text-lg sm:text-xl font-bold bg-gradient-to-r from-[#E33100] to-[#FF6219] dark:from-[#FF7A2F] dark:to-amber-400 bg-clip-text text-transparent">
+            Dan masih banyak lagi ++
+          </p>
+        </div>
+      )}
 
       <section className="pt-6 border-t border-stone-200 dark:border-white/10 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
